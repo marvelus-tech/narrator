@@ -27,7 +27,7 @@ export default function HomePage() {
         <ShotStrip />
         <section className="cinema-block" aria-labelledby="ledger-title">
           <h2 id="ledger-title">Studio-grade takes. Without the studio tax.</h2>
-          <ul className="cinema-ledger">
+          <ul className="cinema-ledger cinema-ledger-ticker">
             {creditExamples.map((item) => (
               <li key={item.label}>
                 <strong>{item.label}</strong>
