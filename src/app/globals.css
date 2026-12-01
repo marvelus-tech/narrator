@@ -181,6 +181,8 @@ textarea { min-height: 140px; resize: vertical; }
   border-color: var(--cinema-amber);
   color: var(--cinema-amber);
 }
+.cinema-home .cinema-chip:not(.cinema-chip-lens):not([aria-pressed="true"]) { opacity: 0.5; }
+.cinema-home .cinema-chip[aria-pressed="true"] { opacity: 1; }
 .cinema-home .cinema-slate,
 .cinema-home .cinema-limit a,
 .cinema-home .cinema-links a,
@@ -189,6 +191,40 @@ textarea { min-height: 140px; resize: vertical; }
 .cinema-home .cinema-price,
 .cinema-home .cinema-ledger span { color: var(--cinema-live); }
 body:has(.cinema-home) { background: #09090b; }
+body:has(.cinema-home) .site-header {
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2a2c32;
+}
+body:has(.cinema-home) .site-header .btn {
+  background: var(--cinema-amber);
+  color: #1a1208;
+}
+body:has(.cinema-home) .site-header .btn:hover { filter: brightness(1.06); }
+body:has(.cinema-home) .site-header .header-login {
+  border-color: var(--cinema-amber);
+  color: var(--cinema-ivory);
+}
+body:has(.cinema-home) .site-header .brand svg path { fill: var(--cinema-amber); stroke: var(--cinema-amber); }
+body:has(.cinema-home) .site-header .brand svg rect { fill: #09090b; }
+body:has(.cinema-home) :focus-visible { outline-color: var(--cinema-amber); }
+body:has(.cinema-home) .kicker { color: var(--cinema-amber); }
+body:has(.cinema-home) .cinema-home .btn,
+body:has(.cinema-home) .composer .btn { background: var(--cinema-amber); color: #1a1208; }
+body:has(.cinema-home) .btn-ghost { border-color: var(--cinema-ivory); color: var(--cinema-ivory); }
+body:has(.cinema-home) h1,
+body:has(.cinema-home) h2 { font-family: var(--display), "Arial Narrow", Impact, sans-serif; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .cinema-home .cinema-strip .cinema-sprocket {
   flex: 0 0 168px;
   width: 168px;
@@ -219,8 +255,18 @@ body:has(.cinema-home) { background: #09090b; }
 .cinema .lede { color: var(--muted); max-width: 38rem; }
 .cinema .kicker { color: var(--accent); }
 .cinema-try { justify-content: center; }
-.cinema-hero { display: grid; gap: 28px; padding-top: 12px; }
-.cinema-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; max-width: 980px; margin: 18px auto 0; }
+.cinema-hero { display: grid; gap: 20px; padding-top: 12px; }
+.cinema-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 28px 32px;
+  align-items: start;
+}
+.cinema-hero-rail { display: grid; gap: 16px; align-content: start; }
+.cinema-hero-rail .cinema-copy { text-align: left; margin: 0; }
+.cinema-try-rail { justify-content: flex-start; margin-top: 0; }
+.cinema-free-rail { text-align: left; margin: 0; }
+.cinema-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; max-width: none; margin: 0; }
 .cinema-monitor, .cinema-strip { min-width: 0; }
 .cinema-pins { display: grid; gap: 10px; }
 .cinema-pins figure { margin: 0; }
@@ -239,17 +285,35 @@ body:has(.cinema-home) { background: #09090b; }
   gap: 10px;
 }
 .cinema-readout, .cinema-chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cinema-readout-main { display: grid; gap: 4px; min-width: 0; flex: 1 1 200px; }
+.cinema-brief-line {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #d9d4cb;
+  max-width: 52ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .cinema-strip { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; overflow-x: auto; }
 .cinema-readout { justify-content: space-between; font-variant-numeric: tabular-nums; font-size: 13px; letter-spacing: 0.06em; }
 .cinema-rec { color: var(--rec); font-weight: 700; }
 .cinema-quote { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 4px 10px; font-weight: 700; }
 .cinema-screen { position: relative; aspect-ratio: 2.39 / 1; background: #000000; overflow: hidden; border-radius: 8px; }
+.cinema-media { position: absolute; inset: 0; }
 .cinema-screen img, .cinema-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-media-enter { animation: cinema-shot-in 200ms ease-out; }
+}
+@keyframes cinema-shot-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .cinema-bracket { position: absolute; width: 28px; height: 28px; border: 0 solid var(--accent); pointer-events: none; }
 .cinema-bracket.tl { top: 8%; left: 6%; border-top-width: 2px; border-left-width: 2px; }
@@ -324,6 +388,86 @@ body:has(.cinema-home) { background: #09090b; }
 .cinema-block h2 { margin-bottom: 16px; }
 .cinema-pipeline, .cinema-grammar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .cinema-grammar { grid-template-columns: repeat(3, 1fr); }
+.cinema-animatic {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--cinema-bezel);
+  border: 1px solid #2a2c32;
+}
+.cinema-animatic-frame { position: relative; aspect-ratio: 2.39 / 1; }
+.cinema-animatic-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cinema-animatic-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 70%, rgba(9, 9, 11, 0.75) 100%);
+}
+.cinema-grammar-overlays {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.cinema-grammar-callout {
+  background: rgba(9, 9, 11, 0.92);
+  border: 1px solid #3a3d46;
+  border-radius: 12px;
+  padding: 12px;
+}
+.cinema-grammar-callout h3 { font-size: 16px; margin: 0 0 6px; color: var(--cinema-amber); }
+.cinema-grammar-callout p { margin: 4px 0 0; font-size: 14px; color: #d9d4cb; }
+.cinema-card-brief .cinema-brief-card {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--cinema-amber);
+  background: #0c0d10;
+  min-height: 120px;
+}
+.cinema-brief-card strong {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--cinema-amber);
+}
+.cinema-brief-card p { margin: 0; font-size: 14px; line-height: 1.45; color: #d9d4cb; }
+.cinema-mini-cast img { object-position: top center; }
+.cinema-home .cinema-ledger-ticker {
+  position: relative;
+  background: #0c0d10;
+  border: 1px solid #2a2c32;
+  border-radius: 12px;
+  padding: 4px 12px 8px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+  font-size: 14px;
+}
+.cinema-home .cinema-ledger-ticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(245, 243, 238, 0.03) 0,
+    rgba(245, 243, 238, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.35;
+}
+.composer-dock { margin: 0; width: 100%; border-color: #2a2c32; }
+.composer-slate {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinema-amber);
+}
 .cinema-card {
   background: #181a1c;
   border-radius: 16px;
@@ -350,8 +494,17 @@ body:has(.cinema-home) { background: #09090b; }
 .cinema-ledger em { color: #d9d4cb; font-style: normal; }
 .cinema-limit a { color: var(--accent); }
 
+@media (max-width: 900px) {
+  .cinema-hero-split { grid-template-columns: 1fr; }
+  .cinema-hero-rail { display: contents; }
+  .cinema-hero-rail .cinema-copy { order: 1; text-align: center; }
+  .cinema-stage { order: 2; }
+  .cinema-try-rail { order: 3; justify-content: center; }
+  .cinema-free-rail { order: 4; text-align: center; }
+  .cinema-brief-line { white-space: normal; }
+}
 @media (max-width: 860px) {
-  .cinema-stage, .cinema-pipeline, .cinema-grammar, .cinema-ledger li { grid-template-columns: 1fr; }
+  .cinema-stage, .cinema-pipeline, .cinema-grammar, .cinema-grammar-overlays, .cinema-ledger li { grid-template-columns: 1fr; }
   .cinema-home .cinema-stage { grid-template-columns: 1fr; }
   .cinema-home .cinema-strip .cinema-sprocket { flex: 1 1 0; width: 0; max-width: none; }
   .cinema-pins { grid-template-columns: 1fr 1fr; }

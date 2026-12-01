@@ -1,5 +1,7 @@
 # Setup
 
+GitHub remote will be **`https://github.com/marvelus-tech/nr8tr`** once the repository is renamed from `narrator`. Until then, clone [marvelus-tech/narrator](https://github.com/marvelus-tech/narrator). Steps: [rename-to-nr8tr.md](rename-to-nr8tr.md).
+
 Nr8tr runs as one Node process. SQLite holds accounts, the credit ledger, and jobs unless `DATABASE_URL` is set, in which case Postgres does. Media files live on disk under `ASSET_DIR`.
 
 ## Local

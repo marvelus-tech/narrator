@@ -1,5 +1,7 @@
 # Nr8tr
 
+Source repository: [marvelus-tech/narrator](https://github.com/marvelus-tech/narrator) today. After the owner renames it to **`marvelus-tech/nr8tr`**, use that URL for clones and CI (see [docs/rename-to-nr8tr.md](docs/rename-to-nr8tr.md)).
+
 Nr8tr turns one film brief into an editable shot list, then prices each still and clip before a credit moves.
 
 A credit has a face value of $0.05. Quotes use a 1.25 markup on the provider cost and round up to 0.1 credit. Monthly plan credits expire at the end of the paid period. Pack credits do not expire. Failed jobs return the hold. A finished file you dislike stays charged.
