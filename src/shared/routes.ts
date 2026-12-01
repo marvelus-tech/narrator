@@ -20,13 +20,9 @@ export const routes = {
 
 export type NavItem = { href: string; label: string };
 
-export const headerNav: NavItem[] = [
-  { href: routes.how, label: "How it works" },
-  { href: routes.pricing, label: "Pricing" },
-];
+export const headerNav: NavItem[] = [{ href: routes.pricing, label: "Pricing" }];
 
 export const footerNav: NavItem[] = [
-  { href: routes.how, label: "How it works" },
   { href: routes.pricing, label: "Pricing" },
   { href: routes.signup, label: "Create account" },
   { href: routes.login, label: "Log in" },
