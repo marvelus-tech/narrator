@@ -50,17 +50,20 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <div className="wrap footer-grid">
-        <p className="muted">Nr8tr prices a shot before it spends a credit.</p>
-        <nav className="nav" aria-label="Footer">
+      <div className="wrap footer-inner">
+        <nav className="footer-nav" aria-label="Footer">
           {footerNav.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </nav>
+        <p className="footer-copy">
+          © {year} Nr8tr. All rights reserved.
+        </p>
       </div>
     </footer>
   );
