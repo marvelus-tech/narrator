@@ -11,9 +11,7 @@ export default function PricingPage() {
     <div className="wrap section">
       <p className="kicker">Monthly plans</p>
       <h1>Pay for credits, not a generation buffet.</h1>
-      <p className="lede">
-        One credit has a face value of $0.05. Stills and clips are quoted at 1.25 times the provider cost before you spend anything. Plan credits expire at period end. Packs do not.
-      </p>
+      <p className="lede">Each credit is worth five cents. Every job shows its price before you spend. Plan credits expire monthly. Packs do not.</p>
       <p className="panel">
         Free includes {PLANS.free.credits} credits once, after email verification, with one draft clip a day. Then quotes only.
       </p>

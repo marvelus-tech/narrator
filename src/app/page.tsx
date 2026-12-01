@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { CinemaHero } from "@/components/cinema-hero";
-import { CinemaPipeline } from "@/components/cinema-pipeline";
-import { ShotStrip } from "@/components/shot-strip";
 import { pageMeta } from "@/server/meta";
-import { creditExamples, landing } from "@/shared/content";
+import { creditExamples, landing, steps } from "@/shared/content";
 import { pages, routes } from "@/shared/routes";
 
 export const metadata = pageMeta("home");
@@ -19,36 +17,57 @@ export default function HomePage() {
     description: pages.home.description,
   };
   return (
-    <div className="cinema cinema-home">
+    <div className="cinema landing">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="wrap">
         <CinemaHero />
-        <CinemaPipeline />
-        <ShotStrip />
-        <section className="cinema-block" aria-labelledby="ledger-title">
-          <h2 id="ledger-title">Studio-grade takes. Without the studio tax.</h2>
-          <ul className="cinema-ledger cinema-ledger-ticker">
+        <section className="section-spacious" aria-labelledby="steps-title">
+          <p className="kicker">Three steps</p>
+          <h2 id="steps-title">From idea to priced clip</h2>
+          <div className="steps">
+            {steps.map((step) => (
+              <article key={step.n} className="panel">
+                <p className="num">{step.n}</p>
+                <h3>{step.title}</h3>
+                <p className="muted">{step.body}</p>
+              </article>
+            ))}
+          </div>
+          <p>
+            <Link className="btn-ghost" href={routes.how}>
+              Learn the full workflow
+            </Link>
+          </p>
+        </section>
+        <section className="section-spacious" aria-labelledby="pricing-teaser-title">
+          <h2 id="pricing-teaser-title">Know the cost before you roll</h2>
+          <p className="lede">Sample quotes from today&apos;s catalog. Your project may differ.</p>
+          <div className="landing-teaser cinema-ledger-ticker">
             {creditExamples.map((item) => (
-              <li key={item.label}>
-                <strong>{item.label}</strong>
+              <p key={item.label} className="landing-teaser-row">
                 <span>
+                  <strong>{item.label}</strong>
+                  <span className="muted"> {item.detail}</span>
+                </span>
+                <span className="cinema-price">
                   {item.credits} cr · {item.dollars}
                 </span>
-                <em>{item.detail}</em>
-              </li>
+              </p>
             ))}
-            <li>
-              <strong>Failed job</strong>
-              <span>100% returned</span>
-              <em>The hold comes back if the provider fails. A file you keep stays charged.</em>
-            </li>
-          </ul>
-          <p className="cinema-limit">{landing.limit}</p>
-          <p className="cinema-links">
-            <Link href={routes.pricing}>Pricing</Link>
-            <Link href={routes.how}>How it works</Link>
-            <Link href={routes.signup}>Direct your first scene</Link>
+          </div>
+          <p className="muted cinema-limit">{landing.limit}</p>
+          <p>
+            <Link className="btn-ghost" href={routes.pricing}>
+              See full pricing
+            </Link>
           </p>
+        </section>
+        <section className="landing-cta-band" aria-labelledby="cta-title">
+          <h2 id="cta-title">Ready when you are</h2>
+          <p className="lede">Create a free account, verify email, and try your first scene with 15 credits.</p>
+          <Link className="btn" href={routes.signup}>
+            Create free account
+          </Link>
         </section>
       </div>
     </div>

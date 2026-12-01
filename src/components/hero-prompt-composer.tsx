@@ -49,9 +49,8 @@ export function HeroPromptComposer({ shotPrompt, shotIndex }: HeroPromptComposer
           go(false);
         }}
       >
-        <p className="composer-slate">Scene brief · synced to active shot</p>
         <label>
-          Film prompt
+          Describe your scene
           <textarea
             value={prompt}
             onChange={(event) => setEdits((prev) => ({ ...prev, [promptKey]: event.target.value }))}
@@ -60,29 +59,34 @@ export function HeroPromptComposer({ shotPrompt, shotIndex }: HeroPromptComposer
             required
           />
         </label>
+        <details className="composer-more">
+          <summary>More options</summary>
+          <div className="composer-row">
+            <label>
+              Aspect
+              <select value={aspect} onChange={(event) => setAspect(event.target.value as PendingPrompt["aspect"])}>
+                <option>2.39:1</option>
+                <option>16:9</option>
+                <option>9:16</option>
+              </select>
+            </label>
+            <label>
+              Shots
+              <select value={count} onChange={(event) => setCount(Number(event.target.value))}>
+                <option value={4}>4</option>
+                <option value={5}>5</option>
+                <option value={6}>6</option>
+              </select>
+            </label>
+          </div>
+        </details>
         <div className="composer-row">
-          <label>
-            Aspect
-            <select value={aspect} onChange={(event) => setAspect(event.target.value as PendingPrompt["aspect"])}>
-              <option>2.39:1</option>
-              <option>16:9</option>
-              <option>9:16</option>
-            </select>
-          </label>
-          <label>
-            Shots
-            <select value={count} onChange={(event) => setCount(Number(event.target.value))}>
-              <option value={4}>4</option>
-              <option value={5}>5</option>
-              <option value={6}>6</option>
-            </select>
-          </label>
           <button className="btn" type="submit">
-            Direct
+            Start in studio
           </button>
           {pagesBuild ? (
             <button className="btn-ghost" type="button" onClick={() => go(true)}>
-              Direct in preview
+              Preview run
             </button>
           ) : null}
         </div>
@@ -97,8 +101,8 @@ export function HeroPromptComposer({ shotPrompt, shotIndex }: HeroPromptComposer
             onClick={(event) => event.stopPropagation()}
           >
             <p className="kicker">Sign in</p>
-            <h2 id="gate-title">Direct this prompt</h2>
-            <p className="muted">The prompt stays on this browser and runs in the studio after you connect.</p>
+            <h2 id="gate-title">Run this scene in the studio</h2>
+            <p className="muted">Your prompt stays on this browser until you connect an account.</p>
             <AuthForm mode="signup" next={routes.onboarding} />
             <button className="btn-ghost" type="button" onClick={() => setOpen(false)}>
               Close

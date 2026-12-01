@@ -99,9 +99,9 @@ describe("showcase media", () => {
   });
 
   it("ships the four-shot film, pinned refs, and muted loops", () => {
-    expect(pages.home.title).toBe("Nr8tr | Direct short films from a single brief");
+    expect(pages.home.title).toBe("Nr8tr | Describe a scene, see the price, get the clip");
     expect(pages.home.description).toBe(
-      "Direct short films from one brief. Lock cast references, frame every shot, preview exact credit costs upfront, and cut scenes without studio markups.",
+      "Describe a scene in plain words, see the credit price before you spend, and roll short AI clips shot by shot. Nr8tr keeps pricing honest with no studio markup.",
     );
     expect(pages.home.title).not.toMatch(/Narrator|NR8R/);
     expect(SHOWCASE_FILM.shots).toHaveLength(4);
@@ -146,8 +146,9 @@ describe("showcase media", () => {
     expect(hero).toContain("quoteVideo");
     expect(hero).toContain("routes.signup");
     expect(hero).toContain('data-ratio="2.39:1"');
+    expect(hero).toContain("Director view");
     expect(hero).toContain("Play 4-shot cut");
-    expect(page).toContain("cinema-home");
+    expect(page).toContain("landing");
     expect(page).toContain("routes.pricing");
     expect(page).toContain("routes.how");
     expect(page).toContain("routes.signup");
