@@ -72,9 +72,9 @@ export const packCards = (Object.keys(PACKS) as (keyof typeof PACKS)[]).map((id)
 });
 
 export const landing = {
-  kicker: "AI film direction studio",
-  title: "Direct short films from one brief.",
-  lede: "Type a scene. Lock your cast. Frame every shot and roll motion takes at honest credit rates.",
+  kicker: "AI short film studio",
+  title: "You describe it. You see the price. You get the clip.",
+  lede: "Turn a few sentences into a shot plan and short motion takes. Every still and clip shows its credit cost before you spend.",
   limit:
     "No dialogue or score. Clips default to 5 seconds at 480p. 720p is a separate quote. A failed job returns the hold.",
   pipeline: [
@@ -88,18 +88,18 @@ export const landing = {
 export const steps = [
   {
     n: "01",
-    title: "Write the brief",
-    body: "One paragraph is enough. Nr8tr drafts scenes and shots with size, angle, movement, and a five second duration you can edit.",
+    title: "Describe your scene",
+    body: "A short paragraph is enough. Nr8tr suggests scenes and shots you can edit, each with a clear duration and framing.",
   },
   {
     n: "02",
-    title: "Lock the references",
-    body: "Add characters, places, and props. Each can hold up to eight images. Those references are named in the prompt for every shot they belong to.",
+    title: "Add reference images",
+    body: "Pin characters and places so the look stays consistent. Up to eight images per reference, used only on the shots you choose.",
   },
   {
     n: "03",
     title: "Approve the price",
-    body: "A still, a 480p draft, and a 720p finish each show a credit price before the job starts. Credits are held, then captured or returned.",
+    body: "Every still and clip shows its credit cost before the job runs. Credits are held first, then charged or returned if something fails.",
   },
 ];
 

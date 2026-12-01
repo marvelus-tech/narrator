@@ -20,10 +20,12 @@ export const routes = {
 
 export type NavItem = { href: string; label: string };
 
-export const headerNav: NavItem[] = [{ href: routes.pricing, label: "Pricing" }];
+export const headerNav: NavItem[] = [
+  { href: routes.how, label: "How it works" },
+  { href: routes.pricing, label: "Pricing" },
+];
 
 export const footerNav: NavItem[] = [
-  { href: routes.home, label: "Home" },
   { href: routes.how, label: "How it works" },
   { href: routes.pricing, label: "Pricing" },
   { href: routes.signup, label: "Create account" },
@@ -74,9 +76,9 @@ export const pages: Record<PageKey, PageSpec> = {
     canonical: routes.home,
     file: "src/app/page.tsx",
     index: true,
-    title: "Nr8tr | Direct short films from a single brief",
+    title: "Nr8tr | Describe a scene, see the price, get the clip",
     description:
-      "Direct short films from one brief. Lock cast references, frame every shot, preview exact credit costs upfront, and cut scenes without studio markups.",
+      "Describe a scene in plain words, see the credit price before you spend, and roll short AI clips shot by shot. Nr8tr keeps pricing honest with no studio markup.",
   },
   pricing: {
     key: "pricing",
